@@ -149,6 +149,9 @@ in
         # Switch monitor
         bind = $mainMod CTRL SHIFT, S, exec, ${scripts.monitorSwitch}/bin/monitorSwitch
 
+        # Toggle light/dark gruvbox theme (alacritty + neovim)
+        bind = $mainMod SHIFT, T, exec, theme-toggle
+
         # Screenshot a region
         bind = $mainMod SHIFT, P, exec, hyprshot -m region --clipboard-only
         bind = $mainMod CTRL SHIFT, P, exec, hyprshot -m region -o /home/orolo/prints

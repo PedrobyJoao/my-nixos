@@ -7,6 +7,7 @@
     ./modules/git.nix
     ./modules/nvim.nix
     ./modules/alacritty.nix
+    ./modules/theme.nix
     ./modules
     ./services.nix
   ];

@@ -17,6 +17,7 @@
       vim.g.mapleader = ' '
       ${builtins.readFile ../nvim/keybinds.lua}
       ${builtins.readFile ../nvim/settings.lua}
+      ${builtins.readFile ../nvim/theme.lua}
       ${builtins.readFile ../nvim/configs/treesitter.lua}
       ${builtins.readFile ../nvim/configs/telescope.lua}
     '';
