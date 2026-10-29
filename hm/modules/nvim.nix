@@ -139,9 +139,6 @@
       # elm
       # elmPackages.elm-language-server
 
-      # C
-      clang-tools
-
       # Shell scripting
       shellcheck
 

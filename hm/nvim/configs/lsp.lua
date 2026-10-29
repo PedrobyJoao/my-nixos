@@ -38,6 +38,13 @@ vim.lsp.config("*", {
     capabilities = capabilities,
 })
 
+-- C / C++
+vim.lsp.config("clangd", {
+    on_attach = function(client, bufnr)
+        on_attach(client, bufnr)
+    end,
+})
+
 -- Nix
 vim.lsp.config("nil_ls", {
     on_attach = function(client, bufnr)
@@ -160,6 +167,7 @@ vim.lsp.config("eslint", {
 
 vim.lsp.enable({
     "nil_ls",
+    "clangd",
     "gopls",
     "hls",
     "lua_ls",

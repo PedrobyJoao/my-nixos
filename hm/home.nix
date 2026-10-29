@@ -39,6 +39,7 @@
     gnumake
     jq
     python3
+    clang-tools
 
     # net
     dnsutils
