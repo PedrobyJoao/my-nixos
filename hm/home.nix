@@ -1,4 +1,5 @@
 { pkgs
+, career-ops
 , ...
 }:
 
@@ -55,6 +56,7 @@
     nemo
     unzip
     fzf
+    libnotify
 
     # net, bluetooth, sounds...
     networkmanagerapplet
@@ -152,6 +154,7 @@
       aichat = "aichat -s temp --role simple";
       pm = "pulsemixer";
       kcc = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
+      career-ops = "nix develop ${career-ops}";
     };
   };
 

@@ -15,6 +15,7 @@
     };
 
     opencode.url = "github:anomalyco/opencode";
+    career-ops.url = "github:career-ops-hq/career-ops";
 
     assets = {
       url = "github:PedrobyJoao/assets";
@@ -29,6 +30,7 @@
     , quickemu
     , opencode
     , assets
+    , career-ops
     , ...
     }:
     let
@@ -48,7 +50,7 @@
     {
       homeConfigurations."orolo" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = { inherit opencode assets; };
+        extraSpecialArgs = { inherit opencode career-ops assets; };
         modules = [ ./home.nix ];
       };
     };
