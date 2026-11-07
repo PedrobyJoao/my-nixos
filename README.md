@@ -7,6 +7,7 @@ Important TODOs:
 - [ ] Home-manager user for non-nixos distros
   - [ ] minimal hm for servers
 - [ ] easy sandbox to test anything
+- [ ] ai sandbox (ai-jail?)
 - [ ] (nvim) compress implementations
 - [x] suspend when idle
 
@@ -20,6 +21,5 @@ TODOs:
 
 Cool but not urgent:
 
-- [ ] (nvim) carl sagan message when open
 - [x] random wallpapers
 - [ ] hibernate
