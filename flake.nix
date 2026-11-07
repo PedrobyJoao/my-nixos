@@ -6,14 +6,14 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
 
-    breakd.url = "github:simonwinther/breakd";
+    hyprbreathe.url = "github:PedrobyJoao/hyprbreathe";
   };
 
   outputs =
     { self
     , nixpkgs
     , nixpkgs-stable
-    , breakd
+    , hyprbreathe
     ,
     }@inputs:
     let
@@ -33,8 +33,8 @@
           };
           modules = [
             ./hosts/anathem/configuration.nix
-            breakd.nixosModules.default
-            ({ ... }: { services.breakd.enable = true; })
+            hyprbreathe.nixosModules.default
+            ({ ... }: { services.hyprbreathe.enable = true; })
 
           ];
         };
