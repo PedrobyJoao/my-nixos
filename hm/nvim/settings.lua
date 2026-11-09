@@ -77,3 +77,36 @@ vim.api.nvim_exec([[
 ]], false)
 
 vim.g.codeium_enabled = false
+
+function CheckDir()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local bufname = vim.api.nvim_buf_get_name(bufnr)
+    if vim.fn.isdirectory(bufname) == 1 then
+        vim.api.nvim_buf_set_option(bufnr, 'buftype', 'nofile')
+        vim.api.nvim_buf_set_option(bufnr, 'bufhidden', 'wipe')
+        vim.api.nvim_buf_set_option(bufnr, 'swapfile', false)
+        local width = vim.api.nvim_win_get_width(0)
+        local height = vim.api.nvim_win_get_height(0)
+        local text = {
+            "“We are like butterflies who flutter for a day and think it is forever.”",
+            "― Carl Sagan"
+        }
+        local lines = {}
+        for i = 1, math.floor(height / 2) - #text do
+            table.insert(lines, "")
+        end
+        for _, line in ipairs(text) do
+            local padding = string.rep(" ", math.floor((width - #line) / 2))
+            table.insert(lines, padding .. line)
+        end
+        vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+    else
+        local temp_bufs = vim.fn.execute('ls')
+        for buf in temp_bufs:gmatch("[^\r\n]+") do
+            if buf:match('nofile') then
+                local temp_bufnr = buf:match('%s*(%d+)%s*')
+                vim.api.nvim_exec('bdelete! ' .. temp_bufnr, false)
+            end
+        end
+    end
+end
