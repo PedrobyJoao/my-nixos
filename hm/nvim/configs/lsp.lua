@@ -61,6 +61,17 @@ vim.lsp.config("hls", {
     filetypes = { 'haskell', 'lhaskell', 'cabal' },
 })
 
+-- Rust
+vim.lsp.config("rust_analyzer", {
+    settings = {
+        ["rust-analyzer"] = {
+            check = {
+                command = "clippy",
+            },
+        },
+    },
+})
+
 -- Lua
 local runtime_path = vim.split(package.path, ";")
 table.insert(runtime_path, "lua/?.lua")
@@ -166,6 +177,7 @@ vim.lsp.config("eslint", {
 })
 
 vim.lsp.enable({
+    "rust_analyzer",
     "nil_ls",
     "clangd",
     "gopls",
