@@ -31,8 +31,8 @@
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
     # dev-tools
+    # opencode.packages.${pkgs.stdenv.hostPlatform.system}.default (latest is broken)
     opencode
-    # aichat
     rsync
     htop
     tree
