@@ -35,7 +35,6 @@
     # opencode.packages.${pkgs.stdenv.hostPlatform.system}.default (latest is broken)
     opencode
     rsync
-    htop
     tree
     gnumake
     jq
@@ -46,7 +45,7 @@
     dnsutils
     net-tools
     nmap
-    iftop
+    iftop # don't forget to use `-i` to select net iface
 
     # desktop env tools
     rofi
