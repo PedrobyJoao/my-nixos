@@ -7,7 +7,9 @@
     ./modules/git.nix
     ./modules/nvim.nix
     ./modules/alacritty.nix
+    ./modules/bottom.nix
     ./modules/theme.nix
+    ./modules/services.nix
     ./modules
   ];
 
@@ -55,6 +57,7 @@
     unzip
     fzf
     libnotify
+    yazi
 
     # net, bluetooth, sounds...
     networkmanagerapplet
@@ -68,6 +71,7 @@
     brave
     discord
     fastfetch
+    calibre
 
     # fonts
     nerd-fonts.hack
@@ -152,6 +156,7 @@
       aichat = "aichat -s temp --role simple";
       pm = "pulsemixer";
       kcc = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
+      hyprbreath-debug = "/home/orolo/lab/hyprbreathe/target/debug/hyprbreathe";
     };
   };
 
