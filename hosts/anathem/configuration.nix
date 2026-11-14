@@ -139,7 +139,7 @@
         "saunt"
         "docker"
         "libvirtd"
-        # "dialout"
+        "dialout"
       ];
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICmXowNxl6Ie/7QFFGBXSs9qtjqgcSAp1LS8TVm1uISB"
