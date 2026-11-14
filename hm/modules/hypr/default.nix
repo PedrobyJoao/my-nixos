@@ -6,6 +6,33 @@
 }:
 let
   scripts = import ./scripts.nix { inherit pkgs; };
+  hyprbreathDebug = config.programs.bash.shellAliases.hyprbreath-debug;
+  statusClass = "io.github.PedrobyJoao.hyprbreathe.status";
+  statusPattern = lib.replaceStrings [ "." ] [ "[.]" ] statusClass;
+  startupApps = pkgs.writeShellApplication {
+    name = "startup-apps";
+    runtimeInputs = with pkgs; [
+      alacritty
+      bashInteractive
+      hyprland
+      jq
+    ];
+    text = ''
+      # Only the first terminal must open before the other two.
+      alacritty --class ai-startup -e bash -ic ai &
+      for (( attempt = 0; attempt < 100; attempt++ )); do
+        if hyprctl -j clients | jq -e '
+          any(.[]; .class == "ai-startup" and .workspace.id == 4)
+        ' > /dev/null; then
+          ${lib.escapeShellArg hyprbreathDebug} status --ui &
+          exec alacritty --class btm-startup -e btm
+        fi
+        sleep 0.1
+      done
+      echo "Startup terminal did not appear on workspace 4" >&2
+      exit 1
+    '';
+  };
 in
 {
   imports = [
@@ -66,6 +93,7 @@ in
 
         exec-once = hyprctl setcursor Bibata-Modern-Classic 16
         exec-once = dunst
+        exec-once = ${startupApps}/bin/startup-apps
 
         source = /home/orolo/.config/hypr/colors
 
@@ -116,6 +144,14 @@ in
             preserve_split = yes
         }
 
+        # Only workspace 4 uses master; other workspaces stay dwindle.
+        workspace = 4, layout:master, layoutopt:orientation:left
+
+        master {
+            mfact = 0.5
+            new_status = slave
+        }
+
 
         misc {
             on_focus_under_fullscreen = 2
@@ -124,6 +160,28 @@ in
         windowrule=center on,match:class rofi,match:title rofi
         windowrule=float on,match:class rofi,match:title rofi
         windowrule=float on,match:class blueman-manager,match:title blueman-manager
+
+        # Let the layout handle sizing, gaps, and bar clearance.
+        windowrule {
+            name = hyprbreath-status
+            match:class = ^${statusPattern}$
+            workspace = 4 silent
+            float = off
+        }
+
+        windowrule {
+            name = ai-startup
+            match:class = ^ai-startup$
+            workspace = 4 silent
+            float = off
+        }
+
+        windowrule {
+            name = btm-startup
+            match:class = ^btm-startup$
+            workspace = 4 silent
+            float = off
+        }
 
         $mainMod = SUPER
 
