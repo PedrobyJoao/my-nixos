@@ -240,15 +240,15 @@ in
         # Switch workspaces with mainMod + [0-9]
         bind = $mainMod, 1, workspace, 1
         bind = $mainMod, 2, workspace, 2
-        bind = $mainMod, 3, workspace, 3
-        # bind = $mainMod, 4, workspace, 4 # space 4 only for fixed apps
+        # bind = $mainMod, 3, workspace, 3 # commented: anti-multitasking
+        # bind = $mainMod, 4, workspace, 4
 
 
         # Move active window to a workspace with mainMod + SHIFT + [0-9]
         bind = $mainMod SHIFT, 1, movetoworkspace, 1
         bind = $mainMod SHIFT, 2, movetoworkspace, 2
         bind = $mainMod SHIFT, 3, movetoworkspace, 3
-        bind = $mainMod SHIFT, 4, movetoworkspace, 4
+        # bind = $mainMod, 4, workspace, 4 # space 4 only for fixed apps
 
         # resize
       binde = $mainMod SHIFT CTRL, l, resizeactive, 30 0
