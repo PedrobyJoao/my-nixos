@@ -24,4 +24,13 @@ conform.setup({
         async = false,
         timeout_ms = 500,
     },
+    formatters = {
+        prettier = {
+            inherit = "prettier",
+            prepend_args = {
+                "--print-width", "70",
+                "--prose-wrap", "always",
+            },
+        },
+    },
 })
