@@ -15,6 +15,7 @@
     };
 
     opencode.url = "github:anomalyco/opencode";
+    ai-jail.url = "github:akitaonrails/ai-jail";
 
     assets = {
       url = "github:PedrobyJoao/assets";
@@ -29,6 +30,7 @@
     , quickemu
     , opencode
     , assets
+    , ai-jail
     , ...
     }:
     let
@@ -48,7 +50,7 @@
     {
       homeConfigurations."orolo" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = { inherit opencode assets; };
+        extraSpecialArgs = { inherit opencode ai-jail assets; };
         modules = [ ./home.nix ];
       };
     };

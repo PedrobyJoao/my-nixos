@@ -1,4 +1,5 @@
 { pkgs
+, ai-jail
 , ...
 }:
 
@@ -33,6 +34,7 @@
   home.packages = with pkgs; [
     # dev-tools
     # opencode.packages.${pkgs.stdenv.hostPlatform.system}.default (latest is broken)
+    ai-jail.packages.${pkgs.stdenv.hostPlatform.system}.default
     opencode
     rsync
     tree
