@@ -22,22 +22,6 @@
         "type": "github"
       }
     },
-    "assets": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793186261,
-        "narHash": "sha256-O9X3aa1SDKUgpisP8vai3yvwMzF+j1fLhHrVdlaD3M0=",
-        "owner": "PedrobyJoao",
-        "repo": "assets",
-        "rev": "c700d86e3fdc02f85d07eb64206bbaa5133fe243",
-        "type": "github"
-      },
-      "original": {
-        "owner": "PedrobyJoao",
-        "repo": "assets",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -258,7 +242,6 @@
     "root": {
       "inputs": {
         "ai-jail": "ai-jail",
-        "assets": "assets",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-master": "nixpkgs-master",
