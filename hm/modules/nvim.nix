@@ -118,9 +118,6 @@
 
     # Maybe I should activate these pkgs on the code shells instead for each repo
     extraPackages = with pkgs; [
-      # git
-      delta
-
       # Nix
       nil
       statix

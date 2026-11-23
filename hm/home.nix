@@ -42,6 +42,7 @@
     jq
     python3
     clang-tools
+    delta
 
     # net
     dnsutils
@@ -168,6 +169,11 @@
 
   programs.lazygit = {
     enable = true;
+    settings.git.diffRenderers = [
+      {
+        command = "delta --{{colorScheme}} --paging=never";
+      }
+    ];
   };
 
   gtk = {
