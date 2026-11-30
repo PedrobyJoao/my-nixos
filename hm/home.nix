@@ -142,23 +142,23 @@
       nixswitch = "sudo nixos-rebuild switch --flake /home/orolo/my-nixos/";
       nixevalstrict = "nix-instantiate --eval --strict";
       nixeval = "nix-instantiate --eval";
-      gs = "git status";
       v = "nvim";
       ll = "ls -l";
       la = "ls -a";
       l = "ls -CF";
       tmp = "nvim $(mktemp /tmp/tmpnote.XXXXXX)";
-      aider = "aider --no-auto-commits -c ~/.config/aider/config.yaml --model-settings-file ~/.config/aider/models.yaml";
-      restoreaider = "aider --restore-chat-history";
-      nunet = "cd ~/lab/nunet";
       vdots = "nvim ~/my-nixos";
-      grm = "go run main.go";
       ai = "cd ~/tmp-opencode/ && opencode mini"; # opencode mini as chatbot instead of aichat
       # ais = "aichat -s temp --code";
       aichat = "aichat -s temp --role simple";
       pm = "pulsemixer";
       kcc = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
-      hyprbreath-debug = "/home/orolo/lab/hyprbreathe/target/debug/hyprbreathe";
+
+      jailed-opencode = "ai-jail opencode --standalone OPENCODE_CONFIG=~/.config/opencode/jailed.json";
+
+      gs = "git status";
+      gc = "git commit";
+      gl = "git log";
     };
   };
 
