@@ -154,7 +154,7 @@
       pm = "pulsemixer";
       kcc = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
 
-      jailed-opencode = "ai-jail opencode --standalone OPENCODE_CONFIG=~/.config/opencode/jailed.json";
+      jailed-opencode = "ai-jail --env OPENCODE_CONFIG=/home/orolo/.config/opencode/jailed.json opencode --standalone";
 
       gs = "git status";
       gc = "git commit";
