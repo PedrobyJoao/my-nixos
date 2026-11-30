@@ -8,30 +8,6 @@ let
   scripts = import ./scripts.nix { inherit pkgs; };
   statusClass = "io.github.PedrobyJoao.vimutti.status";
   statusPattern = lib.replaceStrings [ "." ] [ "[.]" ] statusClass;
-  startupApps = pkgs.writeShellApplication {
-    name = "startup-apps";
-    runtimeInputs = with pkgs; [
-      alacritty
-      bashInteractive
-      hyprland
-      jq
-    ];
-    text = ''
-      # Only the first terminal must open before the other two.
-      alacritty --class ai-startup -e bash -ic ai &
-      for (( attempt = 0; attempt < 100; attempt++ )); do
-        if hyprctl -j clients | jq -e '
-          any(.[]; .class == "ai-startup" and .workspace.id == 4)
-        ' > /dev/null; then
-          ${lib.getExe vimutti} status --ui &
-          exec alacritty --class btm-startup -e btm
-        fi
-        sleep 0.1
-      done
-      echo "Startup terminal did not appear on workspace 4" >&2
-      exit 1
-    '';
-  };
 in
 {
   imports = [
@@ -92,7 +68,8 @@ in
 
         exec-once = hyprctl setcursor Bibata-Modern-Classic 16
         exec-once = dunst
-        exec-once = ${startupApps}/bin/startup-apps
+        exec-once = ${lib.getExe vimutti} status --ui
+        exec-once = alacritty --class btm-startup -e btm
 
         source = /home/orolo/.config/hypr/colors
 
@@ -164,13 +141,6 @@ in
         windowrule {
             name = vimutti-status
             match:class = ^${statusPattern}$
-            workspace = 4 silent
-            float = off
-        }
-
-        windowrule {
-            name = ai-startup
-            match:class = ^ai-startup$
             workspace = 4 silent
             float = off
         }
