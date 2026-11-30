@@ -5,15 +5,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
-
-    hyprbreathe.url = "github:PedrobyJoao/hyprbreathe";
   };
 
   outputs =
     { self
     , nixpkgs
     , nixpkgs-stable
-    , hyprbreathe
     ,
     }@inputs:
     let
@@ -33,9 +30,6 @@
           };
           modules = [
             ./hosts/anathem/configuration.nix
-            hyprbreathe.nixosModules.default
-            ({ ... }: { services.hyprbreathe.enable = true; })
-
           ];
         };
       };
