@@ -16,7 +16,7 @@
 
     opencode.url = "github:anomalyco/opencode";
     ai-jail.url = "github:akitaonrails/ai-jail";
-    vimutti.url = "git+file:///home/orolo/lab/linux-vimutti";
+    vimutti.url = "git+file:///home/orolo/lab/linux-vimutti?ref=HEAD";
   };
 
   outputs =
