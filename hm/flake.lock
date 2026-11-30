@@ -176,6 +176,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1784007870,
+        "narHash": "sha256-djcLt/JJphyNt4eDY9XTly+/WbCK5lqWq9lSgCmJkkQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "18b9261cb3294b6d2a06d03f96872827b8fe2698",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "opencode": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -246,7 +262,8 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-master": "nixpkgs-master",
         "opencode": "opencode",
-        "quickemu": "quickemu"
+        "quickemu": "quickemu",
+        "vimutti": "vimutti"
       }
     },
     "rust-overlay": {
@@ -304,6 +321,25 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "vimutti": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1796021812,
+        "narHash": "sha256-K5FabsViSDbrMVC9BSxGPXJf+NJiq8G1bedNhuiveaA=",
+        "ref": "HEAD",
+        "rev": "922a6e7c4501821ea60dd053762ba5f25408525a",
+        "revCount": 87,
+        "type": "git",
+        "url": "file:///home/orolo/lab/linux-vimutti"
+      },
+      "original": {
+        "ref": "HEAD",
+        "type": "git",
+        "url": "file:///home/orolo/lab/linux-vimutti"
       }
     }
   },

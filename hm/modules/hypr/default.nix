@@ -1,13 +1,12 @@
-{ config
-, lib
+{ lib
 , pkgs
 , assets
+, vimutti
 , ...
 }:
 let
   scripts = import ./scripts.nix { inherit pkgs; };
-  hyprbreathDebug = config.programs.bash.shellAliases.hyprbreath-debug;
-  statusClass = "io.github.PedrobyJoao.hyprbreathe.status";
+  statusClass = "io.github.PedrobyJoao.vimutti.status";
   statusPattern = lib.replaceStrings [ "." ] [ "[.]" ] statusClass;
   startupApps = pkgs.writeShellApplication {
     name = "startup-apps";
@@ -24,7 +23,7 @@ let
         if hyprctl -j clients | jq -e '
           any(.[]; .class == "ai-startup" and .workspace.id == 4)
         ' > /dev/null; then
-          ${lib.escapeShellArg hyprbreathDebug} status --ui &
+          ${lib.getExe vimutti} status --ui &
           exec alacritty --class btm-startup -e btm
         fi
         sleep 0.1
@@ -163,7 +162,7 @@ in
 
         # Let the layout handle sizing, gaps, and bar clearance.
         windowrule {
-            name = hyprbreath-status
+            name = vimutti-status
             match:class = ^${statusPattern}$
             workspace = 4 silent
             float = off

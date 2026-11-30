@@ -16,6 +16,7 @@
 
     opencode.url = "github:anomalyco/opencode";
     ai-jail.url = "github:akitaonrails/ai-jail";
+    vimutti.url = "git+file:///home/orolo/lab/linux-vimutti";
   };
 
   outputs =
@@ -25,6 +26,7 @@
     , quickemu
     , opencode
     , ai-jail
+    , vimutti
     , ...
     }:
     let
@@ -47,6 +49,7 @@
         extraSpecialArgs = {
           inherit opencode ai-jail;
           assets = ./assets;
+          vimutti = vimutti.packages.${system}.vimutti;
         };
         modules = [ ./home.nix ];
       };
