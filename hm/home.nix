@@ -74,6 +74,7 @@
     discord
     fastfetch
     calibre
+    kcc
 
     # fonts
     nerd-fonts.hack
@@ -152,7 +153,7 @@
       # ais = "aichat -s temp --code";
       aichat = "aichat -s temp --role simple";
       pm = "pulsemixer";
-      kcc = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
+      kcc-old = "nix run github:NixOS/nixpkgs/3eaeaeb6b1e08a016380c279f8846e0bd8808916#kcc";
 
       jailed-opencode = "ai-jail --env OPENCODE_CONFIG=/home/orolo/.config/opencode/jailed.json opencode --standalone";
 
