@@ -185,6 +185,11 @@
     };
   };
 
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 15d";
+  };
+
   # Ensure user units are (re)started on switch
   systemd.user.startServices = "sd-switch";
 
